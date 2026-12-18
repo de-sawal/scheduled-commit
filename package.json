@@ -1,0 +1,116 @@
+{
+  "name": "scheduled-commit",
+  "displayName": "Scheduled Commit",
+  "description": "Commit staged changes with a future or custom date, spread unpushed commits, and view them in Source Control.",
+  "version": "0.2.0",
+  "publisher": "SawalDevkota",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/de-sawal/scheduled-commit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/de-sawal/scheduled-commit/issues"
+  },
+  "homepage": "https://github.com/de-sawal/scheduled-commit#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scheduledCommit.commit",
+        "title": "Schedule Commit (Custom Date)",
+        "category": "Git",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "scheduledCommit.redateUnpushed",
+        "title": "Re-date Unpushed Commits",
+        "category": "Git",
+        "icon": "$(history)"
+      },
+      {
+        "command": "scheduledCommit.spreadUnpushed",
+        "title": "Spread Unpushed Commits Over Time",
+        "category": "Git",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "scheduledCommit.pushAll",
+        "title": "Push Unpushed Commits",
+        "category": "Git",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "scheduledCommit.refresh",
+        "title": "Refresh Scheduled Commits",
+        "category": "Git",
+        "icon": "$(refresh)"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "scheduledCommit.unpushedView",
+          "name": "Scheduled / Unpushed",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "menus": {
+      "scm/title": [
+        {
+          "command": "scheduledCommit.commit",
+          "when": "scmProvider == git",
+          "group": "navigation@100"
+        },
+        {
+          "command": "scheduledCommit.spreadUnpushed",
+          "when": "scmProvider == git",
+          "group": "3_compare"
+        },
+        {
+          "command": "scheduledCommit.redateUnpushed",
+          "when": "scmProvider == git",
+          "group": "3_compare"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "scheduledCommit.spreadUnpushed",
+          "when": "view == scheduledCommit.unpushedView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "scheduledCommit.pushAll",
+          "when": "view == scheduledCommit.unpushedView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "scheduledCommit.refresh",
+          "when": "view == scheduledCommit.unpushedView",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
